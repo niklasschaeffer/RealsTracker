@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Reals Tracker |cff0cd29f(EllesmereUI)|r
+## Notes: Tarnished Undermine Reals: how many you hold, how many you can still loot today, and a reminder to loot them.
+## Notes-deDE: Tarnished Undermine Reals: wie viele du hast, wie viele heute noch möglich sind, und eine Erinnerung zum Looten.
+## Author: Niklas
+## Version: 1.0.0
+## Dependencies: EllesmereUI
+## SavedVariables: RealsTrackerDB
+## IconTexture: Interface\Icons\INV_Misc_Coin_01
+
+Data.lua
+Logic.lua
+Locale.lua
+Core.lua
+UI.lua
+Options.lua
