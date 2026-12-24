@@ -3,7 +3,7 @@
 ## Notes: Tarnished Undermine Reals: how many you hold, how many you can still loot today, and a reminder to loot them.
 ## Notes-deDE: Tarnished Undermine Reals: wie viele du hast, wie viele heute noch möglich sind, und eine Erinnerung zum Looten.
 ## Author: Niklas
-## Version: 1.0.0
+## Version: 1.0.1
 ## Dependencies: EllesmereUI
 ## X-Curse-Project-ID: 1894469
 ## SavedVariables: RealsTrackerDB
