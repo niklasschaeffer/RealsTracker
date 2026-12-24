@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ["**"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check version and changelog
+        run: |
+          version=$(sed -n 's/^## Version: *//p' RealsTracker.toc | tr -d '\r')
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in RealsTracker.toc"
+            exit 1
+          fi
+          if ! tr -d '\r' < CHANGELOG.md | grep -qxF "## $version"; then
+            echo "::error::CHANGELOG.md has no entry for $version"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+          lua5.1 tests/logic_test.lua
+          lua5.1 tests/addon_test.lua
+
+      - name: Check CurseForge setup
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_PROJECT_ID" ]; then
+            echo "::warning::CF_API_TOKEN or CF_PROJECT_ID is not set, so this release goes to GitHub only"
+          fi
+
+      - uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
+        with:
+          args: -p ${{ vars.CF_PROJECT_ID || 0 }} -n "{package-name}-{project-version}"
+          pandoc: false
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
