@@ -1,0 +1,13 @@
+package-as: RealsTracker
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+required-dependencies:
+  - ellesmereui
+
+ignore:
+  - build.sh
+  - curseforge
+  - tests

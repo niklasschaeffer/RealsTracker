@@ -5,6 +5,7 @@
 ## Author: Niklas
 ## Version: 1.0.0
 ## Dependencies: EllesmereUI
+## X-Curse-Project-ID: 1894469
 ## SavedVariables: RealsTrackerDB
 ## IconTexture: Interface\Icons\INV_Misc_Coin_01
 

@@ -15,4 +15,12 @@ the first time one drops a Real for you. Payouts come from community guides (Met
 
     ./build.sh    # runs the tests, then writes dist/RealsTracker-<version>.zip
 
+### Releasing
+
+1. Set `## Version` in `RealsTracker.toc` and add a matching `## <version>` entry to `CHANGELOG.md`.
+2. Push a tag with exactly that version, for example `1.0.1`, or publish a GitHub release with that tag.
+
+GitHub Actions then runs the tests, attaches `RealsTracker-<version>.zip` to the GitHub release and uploads it to
+CurseForge. The upload needs a CurseForge API token in the repository secret `CF_API_TOKEN`.
+
 `curseforge/` holds the project page's text and logo. MIT licensed, see `LICENSE`.
